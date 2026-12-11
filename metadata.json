@@ -1,0 +1,6 @@
+{
+  "name": "Tree Calc",
+  "description": "Tree Calc is a Material 3 Expressive calculator and converter suite with Standard, Scientific, Programmer, Graphing, Unit Converter, Financial, Health, Geometry, and Advanced solvers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

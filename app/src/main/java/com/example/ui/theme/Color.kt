@@ -1,0 +1,33 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Light Theme Palette (Matching the "Bold Typography" html template)
+val M3LightBg = Color(0xFFF7F2FA)
+val M3LightSurface = Color(0xFFFFFFFF)
+val M3LightSurfaceVariant = Color(0xFFF3EDF7)
+val M3LightPrimary = Color(0xFF6750A4)
+val M3LightSecondary = Color(0xFFD0BCFF)
+val M3LightTertiary = Color(0xFFEADDFF)
+val M3LightOnBackground = Color(0xFF1C1B1F)
+val M3LightOnSurface = Color(0xFF1C1B1F)
+val M3LightOnPrimary = Color(0xFFFFFFFF)
+val M3LightOnSecondary = Color(0xFF21005D)
+val M3LightOnTertiary = Color(0xFF21005D)
+val M3LightOutline = Color(0xFF79747E)
+val M3LightOutlineVariant = Color(0xFFCAC4D0)
+
+// Dark Theme Palette (Cohesive modern Material 3 Dark theme counterpart)
+val M3DarkBg = Color(0xFF141218)
+val M3DarkSurface = Color(0xFF1D1B20)
+val M3DarkSurfaceVariant = Color(0xFF2A282F)
+val M3DarkPrimary = Color(0xFFD0BCFF)
+val M3DarkSecondary = Color(0xFF4F378B)
+val M3DarkTertiary = Color(0xFF381E72)
+val M3DarkOnBackground = Color(0xFFE6E1E5)
+val M3DarkOnSurface = Color(0xFFE6E1E5)
+val M3DarkOnPrimary = Color(0xFF381E72)
+val M3DarkOnSecondary = Color(0xFFEADDFF)
+val M3DarkOnTertiary = Color(0xFFFFFFFF)
+val M3DarkOutline = Color(0xFF938F99)
+val M3DarkOutlineVariant = Color(0xFF49454F)
