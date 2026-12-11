@@ -642,33 +642,35 @@ fun GraphingCalculatorView(viewModel: CalculatorViewModel) {
                 }
 
                 // Vertical grid lines + X labels
-                for (ux in minUnitX..maxUnitX) {
-                    val sx = midX + ux * pixelsPerUnit
-                    if (sx in 0f..size.width) {
-                        drawLine(gridColor, Offset(sx, 0f), Offset(sx, size.height), strokeWidth = 0.75.dp.toPx())
-                        if (ux != 0 && ux % stepUnit == 0) {
-                            val labelY = midY.coerceIn(4f, size.height - 24f) + 4f
-                            val measured = textMeasurer.measure(
-                                text = ux.toString(),
-                                style = TextStyle(fontSize = 10.sp, color = labelColor)
-                            )
-                            drawText(measured, topLeft = Offset(sx - measured.size.width / 2f, labelY))
+                if (size.width > 40f && size.height > 40f) {
+                    for (ux in minUnitX..maxUnitX) {
+                        val sx = midX + ux * pixelsPerUnit
+                        if (sx in 0f..size.width) {
+                            drawLine(gridColor, Offset(sx, 0f), Offset(sx, size.height), strokeWidth = 0.75.dp.toPx())
+                            if (ux != 0 && ux % stepUnit == 0) {
+                                val labelY = midY.coerceIn(4f, (size.height - 24f).coerceAtLeast(4f)) + 4f
+                                val measured = textMeasurer.measure(
+                                    text = ux.toString(),
+                                    style = TextStyle(fontSize = 10.sp, color = labelColor)
+                                )
+                                drawText(measured, topLeft = Offset(sx - measured.size.width / 2f, labelY))
+                            }
                         }
                     }
-                }
 
-                // Horizontal grid lines + Y labels
-                for (uy in minUnitY..maxUnitY) {
-                    val sy = midY - uy * pixelsPerUnit
-                    if (sy in 0f..size.height) {
-                        drawLine(gridColor, Offset(0f, sy), Offset(size.width, sy), strokeWidth = 0.75.dp.toPx())
-                        if (uy != 0 && uy % stepUnit == 0) {
-                            val labelX = midX.coerceIn(4f, size.width - 28f) + 6f
-                            val measured = textMeasurer.measure(
-                                text = uy.toString(),
-                                style = TextStyle(fontSize = 10.sp, color = labelColor)
-                            )
-                            drawText(measured, topLeft = Offset(labelX, sy - measured.size.height / 2f))
+                    // Horizontal grid lines + Y labels
+                    for (uy in minUnitY..maxUnitY) {
+                        val sy = midY - uy * pixelsPerUnit
+                        if (sy in 0f..size.height) {
+                            drawLine(gridColor, Offset(0f, sy), Offset(size.width, sy), strokeWidth = 0.75.dp.toPx())
+                            if (uy != 0 && uy % stepUnit == 0) {
+                                val labelX = midX.coerceIn(4f, (size.width - 28f).coerceAtLeast(4f)) + 6f
+                                val measured = textMeasurer.measure(
+                                    text = uy.toString(),
+                                    style = TextStyle(fontSize = 10.sp, color = labelColor)
+                                )
+                                drawText(measured, topLeft = Offset(labelX, sy - measured.size.height / 2f))
+                            }
                         }
                     }
                 }

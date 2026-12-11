@@ -515,15 +515,26 @@ fun ExpressiveColorPickerCard(
     onColorSelected: (Int) -> Unit
 ) {
     val currentColor = Color(selectedColorInt)
-    val initialHsl = remember(selectedColorInt) {
-        FloatArray(3).also { ColorUtils.colorToHSL(selectedColorInt, it) }
+    val initialHsl = remember { FloatArray(3).also { ColorUtils.colorToHSL(selectedColorInt, it) } }
+    var hue by remember { mutableFloatStateOf(initialHsl[0]) }
+    var sat by remember { mutableFloatStateOf(initialHsl[1]) }
+    var light by remember { mutableFloatStateOf(initialHsl[2]) }
+    var lastEmittedColorInt by remember { mutableIntStateOf(selectedColorInt) }
+
+    LaunchedEffect(selectedColorInt) {
+        if (selectedColorInt != lastEmittedColorInt) {
+            val hsl = FloatArray(3)
+            ColorUtils.colorToHSL(selectedColorInt, hsl)
+            hue = hsl[0]
+            sat = hsl[1]
+            light = hsl[2]
+            lastEmittedColorInt = selectedColorInt
+        }
     }
-    var hue by remember(selectedColorInt) { mutableFloatStateOf(initialHsl[0]) }
-    var sat by remember(selectedColorInt) { mutableFloatStateOf(initialHsl[1]) }
-    var light by remember(selectedColorInt) { mutableFloatStateOf(initialHsl[2]) }
 
     fun emitHslColor(h: Float, s: Float, l: Float) {
         val colorInt = ColorUtils.HSLToColor(floatArrayOf(h.coerceIn(0f, 360f), s.coerceIn(0f, 1f), l.coerceIn(0.05f, 0.97f)))
+        lastEmittedColorInt = colorInt
         onColorSelected(colorInt)
     }
 
